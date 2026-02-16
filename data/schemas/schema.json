@@ -1,0 +1,124 @@
+{
+    "type": "object",
+    "properties": {
+        "account_name": { "type": "string" },
+        "equipment": { "type": "string" },
+        "pallets": { "type": "integer" },
+        "weight": { "type": ["integer", "number"] },
+        "length": { "type": ["integer", "number"] },
+        "width": { "type": ["integer", "number"] },
+        "height": { "type": ["integer", "number"] },
+        "weight_unit": { "type": "string" },
+        "volume": { "type": ["integer", "number"] },
+        "payment_method": { "type": "string" },
+        "is_hazardous": { "type": "boolean" },
+        "origin_port" : {"type" : "string"},
+        "carrier_name" : {"type" : "string"},
+        "references": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "identifier": { "type": "string" },
+                    "qualifier": { "type": "string" },
+                    "qual_desc": { "type": "string" }
+                },
+                "required": ["identifier", "qualifier", "qual_desc"]
+            }
+        },
+        "stops": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "stop_num": { "type": "integer" },
+                    "reason": { "type": "string" },
+                    "reason_desc": { "type": "string" },
+                    "weight": { "type": ["integer", "number"] },
+                    "volume": { "type": ["integer", "number"] },
+                    "num_items": { "type": "integer" },
+                    "uom" : { "type": "string" },
+                    "description": { "type": "string" },
+                    "pallets": { "type": "integer" },
+                    "name": { "type": "string" },
+                    "address1": { "type": "string" },
+                    "address2": { "type": "string" },
+                    "city": { "type": "string" },
+                    "state": { "type": "string" },
+                    "zip": { "type": "string" },
+                    "country": { "type": "string" },
+                    "contact": {
+                        "type": "object",
+                        "properties": {
+                            "name1": { "type": "string" },
+                            "phone1": { "type": "string" },
+                            "email1": { "type": "string" },
+                            "name2": { "type": "string" },
+                            "phone2": { "type": "string" },
+                            "email2": { "type": "string" }
+                        },
+                        "required": ["name1", "phone1"]
+                    },
+                    "level_of_service": { "type": "string" },
+                    "note": { "type": "string" },
+                    "requested_date": { "type": "string" },
+                    "latest_requested_date": { "type": "string" },
+                    "service_duration": { "type": "integer" }
+                },
+                "required": ["stop_num", "reason", "name", "address1", "city", "state", "zip", "country", "contact"]
+            }
+        },
+        "items_details": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "dimUOM": { "type": "string" },
+                    "reference": { "type": "string" },
+                    "purchase_order_number": { "type": "string" },
+                    "weight_qualifier": { "type": "string" },
+                    "weight": { "type": ["integer", "number"] },
+                    "quantity": { "type": "integer" },
+                    "uom": { "type": "string" },
+                    "volume_qualifier": { "type": "string" },
+                    "length": { "type": ["integer", "number"] },
+                    "width": { "type": ["integer", "number"] },
+                    "height": { "type": ["integer", "number"] },
+                    "volume": { "type": "string" },
+                    "description": { "type": "string" }
+                },
+                "required": ["dimUOM","reference","purchase_order_number","weight_qualifier","weight", "quantity", "uom", "volume_qualifier","length", "width", "height", "volume","description"]
+            }
+        },
+        "bill_to": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string" },
+                "address1": { "type": "string" },
+                "address2": { "type": "string" },
+                "city": { "type": "string" },
+                "state": { "type": "string" },
+                "zip": { "type": "string" },
+                "country": { "type": "string" },
+                "type": { "type": "string" },
+                "code": { "type": "string" },
+                "contact": {
+                    "type": "object",
+                    "properties": {
+                        "name1": { "type": "string" },
+                        "phone1": { "type": "string" },
+                        "email1": { "type": "string" },
+                        "name2": { "type": "string" },
+                        "phone2": { "type": "string" },
+                        "email2": { "type": "string" }
+                    },
+                    "required": ["name1", "phone1"]
+                },
+                "note": { "type": "string" }
+            },
+            "required": ["name", "address1", "city", "state", "zip", "country"]
+        },
+        "instructions": { "type": "string" }
+    },
+    "required": ["account_name", "equipment", "pallets", "weight", "length", "width", "height", "references", "stops", "items_details", "bill_to", "instructions"]
+}

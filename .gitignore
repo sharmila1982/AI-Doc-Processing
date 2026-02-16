@@ -1,0 +1,15 @@
+__pycache__/
+Processed_pdfs/
+temporaryPDFs/
+uploads/
+secrets/
+.idea/
+stack_uploads/
+Unprocessed_pdfs/
+.venv/
+.env*
+venv/
+csv_uploads_cache/
+temp_orders/
+.uv-cache/
+*.egg-info/
